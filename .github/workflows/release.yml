@@ -80,5 +80,5 @@ jobs:
         with:
           files: patchwork.phar
           draft: true
-          name: Version %{{ github.ref }}
+          name: Version ${{ github.ref_name }}
           generate_release_notes: true
