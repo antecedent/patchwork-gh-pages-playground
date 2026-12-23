@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Limitations - Patchwork</title>
+    <meta charset="utf-8">
+    <!-- Latest compiled and minified CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+    <link rel="stylesheet" href="/patchwork/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="apple-touch-icon" sizes="57x57" href="/patchwork/icons/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/patchwork/icons/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/patchwork/icons/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/patchwork/icons/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/patchwork/icons/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/patchwork/icons/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/patchwork/icons/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/patchwork/icons/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/patchwork/icons/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192"  href="/patchwork/icons/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/patchwork/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/patchwork/icons/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/patchwork/icons/favicon-16x16.png">
+    <link rel="manifest" href="/patchwork/icons/manifest.json">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/patchwork/icons/ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.5.0/styles/tomorrow.min.css">
+    <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.5.0/highlight.min.js"></script>
+
+    <script>hljs.initHighlightingOnLoad();</script>
+</head>
+
+
+<body>
+    <nav class="navbar navbar-default navbar-fixed-top">
+        <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <ul class="nav navbar-nav">
+                  <li><a href="/patchwork/">Home</a></li>
+                  <li><a href="/patchwork/examples/">Examples</a></li>
+                  <li><a href="/patchwork/api/">API</a></li>
+                  <li><a href="/patchwork/features/">Features</a></li>
+                  <li><a href="/patchwork/limitations/">Limitations</a></li>
+                  <li><a href="/patchwork/changelog/">Changelog</a></li>
+                  <li><a href="https://github.com/antecedent/patchwork">GitHub</a></li>
+              </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="limitations">
+        <div class="container center" style="max-width: 600px;">
+            <h1>Limitations</h3>
+
+
+                    <div class="divider" style="margin: 40px 0;"></div>
+
+                    <div class="circle">1</div>
+
+                    <h2 style="margin-top: 15px; margin-bottom: 7px;">Internal functions, but not methods:</h2>
+                    <p>For example, <kbd>PDO::prepare</kbd> is still impossible to redefine in version 2.0. This, however, is a priority item in Patchwork's roadmap.</p>
+
+                    <div class="divider" style="margin: 40px 0;"></div>
+
+                    <div class="circle">2</div>
+
+                    <h2 style="margin-top: 15px; margin-bottom: 7px;">Too slow for production:</h2>
+                    <p>Even with the built-in caching mechanism, the boost will be insufficient as of now. If used every <em>n</em>-th request, though, which would make sense for profiling, it would probably not cause any big issues.</p>
+
+                    <div class="divider" style="margin: 40px 0;"></div>
+
+                    <div class="circle">3</div>
+
+                    <h2 style="margin-top: 15px; margin-bottom: 7px;">Only pre-declared internal functions:</h2>
+                    <p>Patchwork will fail on every attempt to redefine an internal function that is missing from the <kbd>redefinable-internals</kbd> array of your <kbd>patchwork.json</kbd>.</p>
+
+                    <div class="divider" style="margin: 40px 0;"></div>
+
+                    <div class="circle">4</div>
+
+                    <h2 style="margin-top: 15px; margin-bottom: 7px;">Magic constants will not expand as expected:</h2>
+                    <p>In redefinitions, <kbd>__FUNCTION__</kbd>, <kbd>self::class</kbd> and other means of self-reference will not work as the &ldquo;redefinition&rdquo; metaphor would make one expect to. The latter is just a metaphor; the &ldquo;new code&rdquo; is not plugged in anywhere, so the constants will just resolve to their own physical scope. See <a href="/patchwork/api">API</a> for substitutes.</p>
+
+                    <div class="divider" style="margin: 40px 0;"></div>
+
+                    <div class="circle">5</div>
+
+                    <h2 style="margin-top: 15px; margin-bottom: 7px;">Picky about importing:</h2>
+                    <p>Make sure that Patchwork is imported as early as possible, since any files imported earlier, including the one from which the importing takes place, will be missed by Patchwork's code preprocessor.</p>
+
+
+        </div>
+    </main>
+
+        <script   src="https://code.jquery.com/jquery-3.1.0.min.js"   integrity="sha256-cCueBR6CsyA4/9szpPfrX3s49M9vUU5BgtiJj06wt/s="   crossorigin="anonymous"></script>
+
+        <!-- Latest compiled and minified JavaScript -->
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+</body>
+
+</html>
