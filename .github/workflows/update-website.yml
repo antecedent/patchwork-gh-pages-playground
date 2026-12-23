@@ -77,14 +77,7 @@ jobs:
         id: get_last_tag
         env:
           REF_NAME: ${{ github.ref_name }}
-        # yamllint disable rule:line-length
-        run: |
-          if [[ "${{ github.event_name }}" == 'release' && "${{ github.ref_type }}" == 'published' && "$REF_NAME" == "${{ env.DEFAULT_BRANCH }}" ]]; then
-            echo "LAST_TAG=$REF_NAME" >> "$GITHUB_OUTPUT"
-          else # = Pushed tag.
-            echo "LAST_TAG=$(git describe --tags --abbrev=0)" >> "$GITHUB_OUTPUT"
-          fi
-        # yamllint enable rule:line-length
+        run: echo "LAST_TAG=$REF_NAME" >> "$GITHUB_OUTPUT"
 
       - name: "DEBUG: show retrieved last tag"
         run: "echo Last release: ${{ steps.get_last_tag.outputs.LAST_TAG }}"
