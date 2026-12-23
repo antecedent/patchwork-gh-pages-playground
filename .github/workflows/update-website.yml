@@ -106,6 +106,22 @@ jobs:
         env:
           TAG: ${{ steps.get_last_tag.outputs.LAST_TAG }}
 
+      # Fetch the notes of every published release and store them keyed by tag name.
+      # The API returns releases page by page, so `--paginate` emits one JSON array per page;
+      # `jq -s` merges them. Drafts are skipped. Entries already in the file are kept
+      # unless a release with the same tag overrides them.
+      - name: Add the release notes of all releases to the changelog data
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DATA_FILE: docs/changelog/data.json
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            | jq -s '[.[][] | select(.draft | not) | {(.tag_name): (.body // "")}] | add // {}' \
+            > "$RUNNER_TEMP/releases.json"
+          jq -s '.[0] * .[1]' "$DATA_FILE" "$RUNNER_TEMP/releases.json" > "$RUNNER_TEMP/data.json"
+          mv "$RUNNER_TEMP/data.json" "$DATA_FILE"
+          echo "Changelog now holds $(jq 'length' "$DATA_FILE") release(s)."
+
       # Retention is normally 90 days, but this artifact is only for reviewing
       # and debugging the generated files for the website.
       - name: Upload the generated files
