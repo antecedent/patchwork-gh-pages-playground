@@ -82,30 +82,3 @@ jobs:
           draft: true
           name: Version %{{ github.ref }}
           generate_release_notes: true
-
-  regenerate-pages:
-    permissions:
-      contents: write # To clone the repo and commit the changes.
-
-    needs:
-      - publish
-
-    name: Trigger update of GitHub Pages branch
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout GH Pages branch
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: gh-pages
-          persist-credentials: true
-          
-      - name: Configure Git credentials
-        run: |
-          git config --global user.name antecedent
-          git config --global user.email ignas.rudaitis@gmail.com
-      
-      - name: Commit and push
-        run: |
-          git commit --allow-empty -m "Deploy version ${{ github.ref }}"
-          git push origin gh-pages
