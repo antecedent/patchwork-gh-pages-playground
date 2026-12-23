@@ -10,8 +10,8 @@ namespace Patchwork\GhPages;
 new class 
 {
     public const string PATH = __DIR__ . '/../../docs/index.html';
-    public const string SEARCH = '/<p>.*?<\/p>/';
-    public const string REPLACE = '<p>%s</p>';
+    public const string SEARCH = '/\{\{\s*version\s*\}\}/';
+    public const string REPLACE = '%s';
 
     public readonly string $tag;
 
